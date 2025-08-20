@@ -1,18 +1,74 @@
 // src/pages/HomePage.tsx
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+
+import Particles, { initParticlesEngine } from "@tsparticles/react";
+import { type ISourceOptions } from "@tsparticles/engine";
+import { loadSlim } from "@tsparticles/slim";
 
 import Hero from '../components/Hero';
 import ProjectList from '../components/ProjectList';
 
 const HomePage: React.FC = () => {
   const location = useLocation();
+  const [init, setInit] = useState(false);
 
+  useEffect(() => {
+    initParticlesEngine(async (engine) => {
+      await loadSlim(engine);
+    }).then(() => {
+      setInit(true);
+    });
+  }, []);
+
+  const particlesOptions: ISourceOptions = useMemo(() => ({
+    background: {
+      color: { value: 'transparent' }, // 👈 importante: transparente
+    },
+    fpsLimit: 120,
+    interactivity: {
+      events: {
+        onHover: { enable: true, mode: 'grab' },
+      },
+      modes: {
+        grab: { distance: 150, links: { opacity: 0.5 } },
+      },
+    },
+    particles: {
+      color: { value: '#ffffff' },
+      links: {
+        color: '#ffffff',
+        distance: 150,
+        enable: true,
+        opacity: 0.1,
+        width: 1,
+      },
+      move: {
+        direction: 'none',
+        enable: true,
+        outModes: { default: 'bounce' },
+        random: true,
+        speed: 0.5,
+        straight: false,
+      },
+      number: {
+        density: { enable: true },
+        // --- AQUÍ ESTÁ EL CAMBIO ---
+        value: 150, // Aumentado de 50 a 150 para más partículas
+      },
+      opacity: { value: 0.2 },
+      shape: { type: 'circle' },
+      size: { value: { min: 1, max: 2 } },
+    },
+    detectRetina: true,
+  }), []);
+  
   useGSAP(() => {
-    // --- LÍNEA DE TIEMPO MAESTRA ---
+    if(!init) return;
+    
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: '.hero-container',
@@ -29,15 +85,21 @@ const HomePage: React.FC = () => {
       ease: 'power1.in',
     });
 
-    // --- LÓGICA PARA SALTAR LA ANIMACIÓN (CORREGIDA) ---
-    // Si la URL contiene el ancla #proyectos...
     if (location.hash === '#proyectos' && tl.scrollTrigger) {
       tl.scrollTrigger.scroll(tl.scrollTrigger.end);
     }
-  }, [location]);
+  }, [location, init]);
+  
+  if (!init) {
+    return null;
+  }
 
   return (
     <>
+      <Particles
+        id="tsparticles"
+        options={particlesOptions}
+      />
       <Hero />
       <ProjectList />
     </>

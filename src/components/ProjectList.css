@@ -1,6 +1,5 @@
 /* src/components/ProjectList.css */
 
-
 .project-list-container {
   padding: 15rem 5rem;
   background-color: var(--color-background);
@@ -8,34 +7,60 @@
   z-index: 2;
 }
 
+/* --- MEJORA: Título para la sección --- */
+.section-title {
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 500;
+  margin-bottom: 8rem;
+  text-align: center;
+  text-transform: uppercase;
+  color: #a0a0a0;
+}
+
 .projects-grid {
   display: grid;
-  gap: 5rem;
+  gap: 15rem; /* Aumentamos el espacio entre proyectos */
   max-width: 1200px;
   margin: 0 auto;
 }
+
+/* --- SOLUCIÓN: Estilos para el Enlace --- */
+/* Quitamos todos los estilos por defecto del enlace */
+.project-item-link {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+/* Cambiamos el color al pasar el ratón para dar feedback */
+.project-item-link:hover .project-title {
+  color: #fff;
+}
+
 
 .project-item {
   display: grid;
   grid-template-columns: 1fr; /* Una columna en móvil por defecto */
   gap: 3rem;
   align-items: center;
+  border-top: 1px solid #222; /* MEJORA: Separador sutil */
+  padding-top: 5rem;
 }
 
 .project-image-container {
   width: 100%;
   overflow: hidden;
+  border-radius: 8px; /* MEJORA: Bordes redondeados sutiles */
 }
 
 .project-image {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3; /* Proporción de imagen consistente */
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   transition: transform 0.6s ease;
 }
 
-.project-item:hover .project-image {
+.project-item-link:hover .project-image {
   transform: scale(1.05);
 }
 
@@ -51,7 +76,26 @@
   font-weight: 500;
   text-transform: uppercase;
   margin-bottom: 2rem;
+  color: var(--color-text); /* Aseguramos el color inicial */
+  transition: color 0.4s ease; /* Transición suave para el color */
+  display: flex;
+  align-items: center;
+  gap: 2rem;
 }
+
+/* --- MEJORA: Indicador Visual (Flecha) al Hacer Hover --- */
+.project-title .arrow {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.4s ease;
+  font-size: 0.8em; /* Hacemos la flecha un poco más pequeña que el título */
+}
+.project-item-link:hover .arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
 
 .project-description {
   font-size: clamp(1.6rem, 2vw, 1.8rem);
@@ -59,10 +103,14 @@
   max-width: 45ch;
 }
 
-/* --- RESPONSIVE --- */
+
+/* --- RESPONSIVE MEJORADO --- */
 @media (max-width: 768px) {
   .project-list-container {
-    padding: 0rem 2rem;
+    padding: 2rem 2rem; /* Menos padding en móvil */
+  }
+  .projects-grid {
+    gap: 5rem;
   }
 }
 
@@ -72,7 +120,6 @@
     gap: 5rem;
   }
   
-  /* Layout alternado en pantallas grandes */
   .project-item:nth-child(odd) .project-image-container {
     order: 2;
   }
