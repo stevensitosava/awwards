@@ -1,0 +1,79 @@
+/* src/components/ProjectList.css */
+
+
+.project-list-container {
+  padding: 15rem 5rem;
+  background-color: var(--color-background);
+  position: relative;
+  z-index: 2;
+}
+
+.projects-grid {
+  display: grid;
+  gap: 5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project-item {
+  display: grid;
+  grid-template-columns: 1fr; /* Una columna en móvil por defecto */
+  gap: 3rem;
+  align-items: center;
+}
+
+.project-image-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.project-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3; /* Proporción de imagen consistente */
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.project-item:hover .project-image {
+  transform: scale(1.05);
+}
+
+.project-category {
+  display: block;
+  font-size: 1.6rem;
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+.project-title {
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.project-description {
+  font-size: clamp(1.6rem, 2vw, 1.8rem);
+  line-height: 1.6;
+  max-width: 45ch;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .project-list-container {
+    padding: 0rem 2rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .project-item {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5rem;
+  }
+  
+  /* Layout alternado en pantallas grandes */
+  .project-item:nth-child(odd) .project-image-container {
+    order: 2;
+  }
+}

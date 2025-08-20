@@ -1,0 +1,6 @@
+/* src/pages/Home.css */
+
+.home-container {
+  /* Necesario para que el efecto de revelado funcione después */
+  position: relative; 
+}
