@@ -14,7 +14,7 @@
   margin-bottom: 8rem;
   text-align: center;
   text-transform: uppercase;
-  color: #a0a0a0;
+  color: var(--color-text);
 }
 
 .projects-grid {

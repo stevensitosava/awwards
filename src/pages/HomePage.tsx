@@ -12,6 +12,8 @@ import { loadSlim } from "@tsparticles/slim";
 import Hero from '../components/Hero';
 import ProjectList from '../components/ProjectList';
 
+import Footer from '../components/Footer';
+
 const HomePage: React.FC = () => {
   const location = useLocation();
   const [init, setInit] = useState(false);
@@ -102,6 +104,7 @@ const HomePage: React.FC = () => {
       />
       <Hero />
       <ProjectList />
+      <Footer /> {/* 2. Añade el Footer al final */}
     </>
   );
 };
