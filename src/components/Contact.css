@@ -1,0 +1,143 @@
+/* src/components/Contact.css */
+
+.contact-section {
+  padding: 15rem 5rem;
+  background-color: var(--color-background);
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.contact-intro {
+  font-size: clamp(1.8rem, 2.5vw, 2.2rem);
+  color: #a0a0a0;
+  max-width: 40ch;
+  margin-bottom: 5rem;
+}
+
+.contact-form {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* Campo anti-spam oculto */
+.honeypot-field {
+  display: none;
+}
+
+.form-group {
+  position: relative;
+}
+
+.form-input {
+  width: 100%;
+  padding: 1.5rem 0rem;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid #333;
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  font-size: 1.8rem;
+  transition: border-color 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-text);
+}
+
+.form-label {
+  position: absolute;
+  top: 1.5rem;
+  left: 0;
+  font-size: 1.8rem;
+  color: #888;
+  pointer-events: none;
+  z-index: 1;
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.form-input:focus + .form-label,
+.form-input:not(:placeholder-shown) + .form-label {
+  top: -1rem;
+  font-size: 1.4rem;
+  color: var(--color-text);
+}
+
+.contact-form textarea.form-input {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.submit-btn {
+  padding: 0;
+  height: 60px;
+  width: 100%;
+  max-width: 700px;
+  background-color: var(--color-text);
+  color: var(--color-background);
+  border: none;
+  border-radius: 30px;
+  font-family: var(--font-primary);
+  font-size: 1.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.button-text {
+  position: absolute;
+}
+
+.button-loader {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(0, 0, 0, 0.2);
+  border-top-color: var(--color-background);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  opacity: 0;
+  position: absolute;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.feedback-icon {
+  width: 28px;
+  height: 28px;
+  fill: var(--color-background);
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.5);
+}

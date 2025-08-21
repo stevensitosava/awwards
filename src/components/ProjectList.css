@@ -2,7 +2,6 @@
 
 .project-list-container {
   padding: 15rem 5rem;
-  background-color: var(--color-background);
   position: relative;
   z-index: 2;
 }

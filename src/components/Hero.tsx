@@ -29,7 +29,7 @@ const Hero: React.FC = () => {
   });
 
   return (
-    <section className="hero-container">
+    <section id='inicio' className="hero-container">
       <h1 className="hero-title">
         {title.split('').map((char, index) => (
           <span className="title-char-container" key={index}>

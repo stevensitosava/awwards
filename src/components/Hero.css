@@ -15,7 +15,7 @@
   /* --- LÍNEAS CLAVE --- */
   position: sticky;
   top: 0;
-  z-index: 1; /* Capa inferior */
+  z-index: 7; /* Capa inferior */
 }
 
 @keyframes pulse-gradient {

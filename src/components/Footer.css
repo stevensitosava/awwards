@@ -5,7 +5,7 @@
   border-top: 1px solid #222;
   background-color: var(--color-background);
   position: relative;
-  z-index: 5; /* Asegura que esté por encima de otros elementos si es necesario */
+  z-index: 5;
 }
 
 .footer-content {
@@ -14,7 +14,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap; /* Para que se adapte en móvil */
+  flex-wrap: wrap;
   gap: 2rem;
 }
 
@@ -38,4 +38,40 @@
 
 .footer-links a:hover {
   opacity: 0.7;
+}
+
+/* --- Estilos para el Mensaje Flotante (Corregido) --- */
+.scroll-prompt {
+  position: fixed;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  color: var(--color-text);
+  font-size: 1.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  
+  /* Estado inicial para la animación (invisible) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 20px); /* Empieza un poco más abajo */
+  
+  background-color: rgba(10, 10, 10, 0.7);
+  padding: 1rem 2rem;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* --- Responsive para el Mensaje (Corregido) --- */
+@media (max-width: 768px) {
+  /* Ya no usamos display: none. En su lugar, ajustamos el tamaño. */
+  .scroll-prompt {
+    font-size: 1.4rem;
+    padding: 0.8rem 1.5rem;
+    bottom: 2rem;
+    width: 90%;
+    text-align: center;
+  }
 }

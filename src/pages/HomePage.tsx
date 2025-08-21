@@ -14,6 +14,15 @@ import ProjectList from '../components/ProjectList';
 
 import Footer from '../components/Footer';
 
+import Skills from '../components/Skills'; 
+
+import About from '../components/About';
+
+import Contact from '../components/Contact';
+
+import LoopSection from '../components/LoopSection.tsx';
+
+
 const HomePage: React.FC = () => {
   const location = useLocation();
   const [init, setInit] = useState(false);
@@ -104,7 +113,11 @@ const HomePage: React.FC = () => {
       />
       <Hero />
       <ProjectList />
-      <Footer /> {/* 2. Añade el Footer al final */}
+      <Skills />
+      <About />
+      <Contact />
+      <Footer />
+      <LoopSection />
     </>
   );
 };
