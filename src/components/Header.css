@@ -22,7 +22,7 @@
   font-weight: 500;
   text-transform: uppercase;
   cursor: pointer;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, border-bottom 0.3s ease;
   mix-blend-mode: difference;
 }
 
@@ -34,6 +34,13 @@
 .header-nav-desktop {
   display: flex;
   gap: 4rem;
+}
+
+.header-nav-desktop button.active,
+.mobile-nav nav button.active,
+.header-logo button.active {
+  border-bottom: 2px solid #fff;
+  opacity: 1;
 }
 
 /* Hamburger */
@@ -101,7 +108,13 @@
   font-weight: 500;
   text-transform: uppercase;
   cursor: pointer;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, border-bottom 0.3s ease;
+}
+
+/* 🔥 Activo en mobile */
+.mobile-nav nav button.active {
+  opacity: 1;
+  border-bottom: 2px solid #fff;
 }
 
 .mobile-nav nav button:hover {
@@ -120,3 +133,4 @@
     display: block;
   }
 }
+

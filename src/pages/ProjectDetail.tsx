@@ -31,7 +31,7 @@ const ProjectDetail: React.FC = () => {
     return (
       <div className="project-detail-container" ref={containerRef} style={{ opacity: 0, transform: "translateY(50px)" }}>
         <h1>Proyecto no encontrado</h1>
-        <Link to="#/proyectos" className="back-link">← Volver a Proyectos</Link>
+        <a href="/#proyectos" className="back-link">← Volver a Proyectos</a>
       </div>
     );
   }

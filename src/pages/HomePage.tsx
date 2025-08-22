@@ -114,8 +114,8 @@ const HomePage: React.FC = () => {
       <Hero />
       <ProjectList />
       <Skills />
-      <About />
       <Contact />
+      <About />
       <Footer />
       <LoopSection />
     </>
@@ -123,3 +123,4 @@ const HomePage: React.FC = () => {
 };
 
 export default HomePage;
+

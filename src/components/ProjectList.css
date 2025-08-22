@@ -1,9 +1,10 @@
 /* src/components/ProjectList.css */
 
 .project-list-container {
-  padding: 15rem 5rem;
+  padding: 5rem 5rem;
   position: relative;
-  z-index: 2;
+  z-index: 10;
+  
 }
 
 /* --- MEJORA: Título para la sección --- */

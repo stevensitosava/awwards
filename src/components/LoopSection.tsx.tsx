@@ -18,7 +18,7 @@ const LoopSection: React.FC = () => {
         trigger: section,
         pin: true,
         start: 'top top',
-        end: '+=2000',
+        end: '+=1500',
         scrub: 1,
       },
       // --- LA LÓGICA DE TRANSICIÓN MEJORADA ---
