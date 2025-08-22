@@ -121,15 +121,15 @@ const Contact: React.FC = () => {
 
   return (
     <section id="contacto" className="contact-section">
-      <h2 className="section-title">Contacto</h2>
-      <p className="contact-intro">¿Tienes un proyecto en mente? Hablemos.</p>
+      <h2 className="section-title">Contact me</h2>
+      <p className="contact-intro">Do you have a project in mind? Let's talk about it.</p>
       
       <form className="contact-form" onSubmit={handleSubmit} noValidate>
         {/* Your form fields remain the same */}
         <input type="text" name="honeypot" className="honeypot-field" onChange={handleChange} autoComplete="off" />
         <div className="form-group">
           <input type="text" id="name" name="name" className="form-input" placeholder=" " value={formData.name} onChange={handleChange} required />
-          <label htmlFor="name" className="form-label">Nombre</label>
+          <label htmlFor="name" className="form-label">Name</label>
         </div>
         <div className="form-group">
           <input type="email" id="email" name="email" className="form-input" placeholder=" " value={formData.email} onChange={handleChange} required />
@@ -137,12 +137,12 @@ const Contact: React.FC = () => {
         </div>
         <div className="form-group">
           <textarea id="message" name="message" className="form-input" placeholder=" " value={formData.message} onChange={handleChange} required></textarea>
-          <label htmlFor="message" className="form-label">Tu mensaje...</label>
+          <label htmlFor="message" className="form-label">Your message...</label>
         </div>
         
         <button type="submit" className="submit-btn" disabled={!isFormValid || isSubmitting}>
           <div className="button-content">
-            <span className="button-text">{isSubmitting ? '' : 'Enviar Mensaje'}</span>
+            <span className="button-text">{isSubmitting ? '' : 'Send Message'}</span>
             <div className="button-loader"></div>
             <svg className="feedback-icon success-icon" viewBox="0 0 24 24"><path d="M9 16.17l-4.17-4.17-1.42 1.41 5.59 5.59 12-12-1.41-1.41z"/></svg>
             <svg className="feedback-icon error-icon" viewBox="0 0 24 24"><path d="M19 6.41l-1.41-1.41-5.59 5.59-5.59-5.59-1.41 1.41 5.59 5.59-5.59 5.59 1.41 1.41 5.59-5.59 5.59 5.59 1.41-1.41-5.59-5.59z"/></svg>

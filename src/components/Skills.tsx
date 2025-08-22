@@ -89,7 +89,7 @@ const Skills: React.FC = () => {
 
   return (
     <section id="skills" className="skills-section">
-      <h2 className="section-title-skills">Habilidades & Tecnologías</h2>
+      <h2 className="section-title-skills">Skills & Technologies</h2>
       <div className="skills-wall-container">
         {skills.map((skill, index) => (
           <h2 className="skill-word" key={index}>{skill}</h2>

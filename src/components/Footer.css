@@ -1,5 +1,3 @@
-/* src/components/Footer.css */
-
 .footer-container {
   padding: 5rem;
   border-top: 1px solid #222;
@@ -55,7 +53,7 @@
   /* Estado inicial para la animación (invisible) */
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, 20px); /* Empieza un poco más abajo */
+  transform: translate(-50%, 20px);
   
   background-color: rgba(10, 10, 10, 0.7);
   padding: 1rem 2rem;
@@ -64,14 +62,69 @@
   -webkit-backdrop-filter: blur(5px);
 }
 
-/* --- Responsive para el Mensaje (Corregido) --- */
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .footer-container {
+    padding: 4rem 2rem;
+  }
+  .footer-text {
+    font-size: 1.5rem;
+  }
+  .footer-links {
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .footer-links a {
+    font-size: 1.5rem;
+  }
+}
+
 @media (max-width: 768px) {
-  /* Ya no usamos display: none. En su lugar, ajustamos el tamaño. */
+  .footer-container {
+    padding: 3rem 1.5rem;
+  }
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .footer-text {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+  .footer-links {
+    gap: 1.2rem;
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer-links a {
+    font-size: 1.4rem;
+  }
   .scroll-prompt {
     font-size: 1.4rem;
     padding: 0.8rem 1.5rem;
     bottom: 2rem;
     width: 90%;
     text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-container {
+    padding: 2.5rem 1rem;
+  }
+  .footer-text {
+    font-size: 1.2rem;
+  }
+  .footer-links {
+    gap: 1rem;
+  }
+  .footer-links a {
+    font-size: 1.5rem;
+  }
+  .scroll-prompt {
+    font-size: 1.2rem;
+    padding: 0.6rem 1rem;
   }
 }

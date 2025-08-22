@@ -9,6 +9,7 @@ import './Footer.css';
 gsap.registerPlugin(ScrollTrigger);
 
 const Footer: React.FC = () => {
+  const currentYear = new Date().getFullYear();
   useGSAP(() => {
     // --- Animación Corregida ---
     gsap.to('.scroll-prompt', {
@@ -19,7 +20,7 @@ const Footer: React.FC = () => {
       ease: 'power2.out',
       scrollTrigger: {
         trigger: '.footer-container',
-        start: 'top 90%', // El punto donde empieza a aparecer
+        start: 'top 100%', // El punto donde empieza a aparecer
         end: 'bottom top',   // Un punto final lejano para que no desaparezca por abajo
         // LA CLAVE: Estas acciones aseguran el comportamiento correcto
         // (onEnter, onLeave, onEnterBack, onLeaveBack)
@@ -31,15 +32,17 @@ const Footer: React.FC = () => {
   return (
     <footer className="footer-container">
       <div className="scroll-prompt">
-        <p>No es el fin, sigue scrolleando...</p>
+        <p>It's not the end, keep scrolling...</p>
       </div>
 
       <div className="footer-content">
-        <p className="footer-text">© 2025 Steven Dev. Todos los derechos reservados.</p>
+        <p className="footer-text">
+  © {currentYear} Steven Dev. Todos los derechos reservados — Designed and built by me.
+</p>
         <div className="footer-links">
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a>
+          <a href="https://github.com/Stevensavarin" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/steven-savarin/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://x.com/StevenSaWarin" target="_blank" rel="noopener noreferrer">Twitter</a>
         </div>
       </div>
     </footer>

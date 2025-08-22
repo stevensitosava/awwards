@@ -123,7 +123,7 @@ const ProjectList: React.FC = () => {
           options={particlesOptions}
         />
       )}
-      <h2 className="section-title">Proyectos</h2>
+      <h2 className="section-title">Projects</h2>
       <div className="projects-grid">
         {projectsData.map((project) => (
           <Link to={`/project/${project.id}`} key={project.id} className="project-item-link">

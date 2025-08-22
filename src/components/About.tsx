@@ -48,16 +48,16 @@ const About: React.FC = () => {
         </div>
         
         <div className="about-text-column">
-          <h2 className="section-title-about">Sobre Mí</h2>
+          <h2 className="section-title-about">About Me</h2>
           {/* New Text Content */}
           <p className="about-bio">
-            Tengo experiencia trabajando tanto en el backend como en el frontend, principalmente usando Python. Poseo conocimientos en bases de datos, JavaScript, frameworks y tanto en el consumo como en la creación de APIs. También he trabajado con herramientas y librerías complementarias como Node.js, Express, Flask, Bootstrap y Tailwind.
+            I have experience working on both backend and frontend, mainly using Python. I have knowledge in databases, JavaScript, frameworks and both consuming and creating APIs. I have also worked with complementary tools and libraries such as Node.js, Express, Flask, Bootstrap and Tailwind.
           </p>
           <p className="about-bio">
-            Soy hablante nativo de español, con fluidez en inglés y papiamentu. Cuando no estoy familiarizado con una tecnología, encuentro rápidamente la mejor manera de aprenderla. Me apasiona aprender y aplicar lo que sé en proyectos que disfruto, especialmente en el desarrollo.
+            I am a native Spanish speaker, fluent in English and Papiamentu. When I am not familiar with a technology, I quickly find the best way to learn it. I am passionate about learning and applying what I know in projects I enjoy, especially in development.
           </p>
           <p className="about-bio">
-            Disfruto escribiendo código limpio, colaborando en equipos y aportando soluciones efectivas.
+            I enjoy writing clean code, collaborating in teams and providing effective solutions.
           </p>
         </div>
       </div>
