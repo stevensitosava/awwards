@@ -16,7 +16,7 @@ const Footer: React.FC = () => {
       opacity: 1,
       y: 0,
       visibility: 'visible',
-      duration: 0.5,
+      duration: 2,
       ease: 'power2.out',
       scrollTrigger: {
         trigger: '.footer-container',

@@ -32,7 +32,7 @@ const LoopSection: React.FC = () => {
         trigger: section,
         pin: true,
         start: 'top top',
-        end: '+=800',
+        end: '+=1000',
         scrub: 1,
       },
       onComplete: () => {
@@ -42,7 +42,7 @@ const LoopSection: React.FC = () => {
           onComplete: () => {
             window.scrollTo(0, 0);
             window.history.replaceState(null, '', '/');
-            gsap.to('.transition-panel', { opacity: 0, duration: 0.5 });
+            gsap.to('.transition-panel', { opacity: 0, duration: 0.2 });
           },
         });
       },

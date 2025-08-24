@@ -6,22 +6,25 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import HomePage from './pages/HomePage';
-import ProjectDetail from './pages/ProjectDetail';
 import ScrollToTop from './components/ScrollToTop';
 
 import Header from './components/Header';
+
+import CustomCursor from './components/CustomCursor';
+import { useCustomCursor } from './hooks/useCustomCursor';
 
 
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
+  useCustomCursor();
   return (
     <Router>
+      <CustomCursor />
       <ScrollToTop />
       <Header /> 
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/project/:id" element={<ProjectDetail />} />
       </Routes>
     </Router>
   );
