@@ -1,6 +1,5 @@
 // src/components/Footer.tsx
-
-import React from 'react';
+import React, { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -10,35 +9,42 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const hideTimeout = useRef<NodeJS.Timeout | null>(null);
+
   useGSAP(() => {
-    // --- Animación Corregida ---
-    gsap.to('.scroll-prompt', {
-      opacity: 1,
-      y: 0,
-      visibility: 'visible',
-      duration: 2,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: '.footer-container',
-        start: 'top 100%', // El punto donde empieza a aparecer
-        end: 'bottom top',   // Un punto final lejano para que no desaparezca por abajo
-        // LA CLAVE: Estas acciones aseguran el comportamiento correcto
-        // (onEnter, onLeave, onEnterBack, onLeaveBack)
-        toggleActions: 'play none none reverse',
+    const showAnim = gsap.from('.footer-container', { 
+      yPercent: 100,
+      paused: true,
+      duration: 0.2
+    }).progress(1);
+
+    const hideFooter = () => {
+      showAnim.reverse();
+    };
+
+    const showFooter = () => {
+      showAnim.play();
+      if (hideTimeout.current) clearTimeout(hideTimeout.current);
+      hideTimeout.current = setTimeout(hideFooter, 2000); // Desaparece después de 3 segundos
+    };
+
+    ScrollTrigger.create({
+      start: "top top",
+      end: "max",
+      onUpdate: (self) => {
+        if (self.direction === -1) {
+          showFooter();
+        } else {
+          showAnim.reverse();
+        }
       }
     });
   }, []);
 
   return (
     <footer className="footer-container">
-      <div className="scroll-prompt">
-        <p>It's not the end, keep scrolling...</p>
-      </div>
-
       <div className="footer-content">
-        <p className="footer-text">
-  © {currentYear} Steven Dev. Todos los derechos reservados — Designed and built by me.
-</p>
+        <p className="footer-text">© {currentYear} Steven Dev. All rights reserved.</p>
         <div className="footer-links">
           <a href="https://github.com/Stevensavarin" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/steven-savarin/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -50,3 +56,4 @@ const Footer: React.FC = () => {
 };
 
 export default Footer;
+

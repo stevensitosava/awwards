@@ -1,9 +1,9 @@
 // src/components/LoopSection.tsx
-import React, { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import './LoopSection.css';
+import React, { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import "./LoopSection.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,80 +19,110 @@ const messages = [
 ];
 
 const LoopSection: React.FC = () => {
-  const dotRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    const section = document.querySelector('.loop-section');
-    if (!section || !dotRef.current) return;
+    const section = sectionRef.current;
+    const wrapper = wrapperRef.current;
+    if (!section || !wrapper) return;
 
-    const words = dotRef.current.querySelectorAll('.word');
+    const totalScroll = wrapper.scrollWidth - window.innerWidth;
 
+    // Timeline principal scroll horizontal
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: section,
         pin: true,
-        start: 'top top',
-        end: '+=1000',
         scrub: 1,
-      },
-      onComplete: () => {
-        gsap.to('.transition-panel', {
-          opacity: 1,
-          duration: 0.5,
-          onComplete: () => {
-            window.scrollTo(0, 0);
-            window.history.replaceState(null, '', '/');
-            gsap.to('.transition-panel', { opacity: 0, duration: 0.2 });
-          },
-        });
-      },
+        start: "top top",
+        end: `+=${totalScroll}`,
+        anticipatePin: 1
+      }
     });
 
-    // 1️⃣ Escalamos solo el fondo
-    tl.to(dotRef.current.querySelector('.circle-bg'), {
-      scale: 40,
-      ease: 'power2.out',
-      duration: 1,
-    }, 0);
+    // Mover horizontalmente el wrapper
+    tl.to(wrapper, { x: -totalScroll, ease: "none" });
 
-    // 2️⃣ Aparecen las palabras cuando el círculo ya es visible
-    words.forEach((word, i) => {
-  const angle = (i / words.length) * Math.PI * 2;
-  const radius = 120;
-  const x = Math.cos(angle) * radius;
-  const y = Math.sin(angle) * radius;
+    // Animar cada letra de cada mensaje
+    const messagesEls = gsap.utils.toArray<HTMLDivElement>(".message");
 
-  tl.fromTo(
-    word,
-    { opacity: 0, x: 0, y: 0, scale: 0.8 },
-    { opacity: 1, x, y, scale: 1, duration: 1.2, ease: "back.out(2)" },
-    1 + i * 0.6 // 🔑 más espacio entre cada palabra
-  );
+    messagesEls.forEach((msg) => {
+      const chars = msg.querySelectorAll(".message-char");
 
-  tl.to(
-    word,
-    { opacity: 0, duration: 1 }, // 🔑 se desvanecen más suave
-    4 + i * 0.9 // 🔑 aparecen antes de desaparecer
-  );
-});
+      // Entrada con rebote
+      gsap.fromTo(
+        chars,
+        { opacity: 0, y: 100, scale: 0.8 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          stagger: 0.04,
+          ease: "back.out(10)",
+          scrollTrigger: {
+            trigger: msg,
+            containerAnimation: tl,
+            start: "left center",
+            toggleActions: "play reverse play reverse"
+          }
+        }
+      );
 
-    // 3️⃣ El círculo llena toda la pantalla
-    tl.to(dotRef.current.querySelector('.circle-bg'), {
-      scale: 200,
-      ease: 'power2.in',
-      duration: 2,
-    }, "+=1");
+      // Colores arcoíris sensibles al scroll
+      gsap.to(chars, {
+        color: gsap.utils.wrap([
+          "#ff6b6b", // rojo
+          "#feca57", // amarillo
+          "#1dd1a1", // verde
+          "#54a0ff", // azul
+          "#5f27cd", // morado
+          "#ff9ff3"  // rosa
+        ]),
+        stagger: 0.08,
+        scrollTrigger: {
+          trigger: msg,
+          containerAnimation: tl,
+          start: "left center",
+          end: "right center",
+          scrub: true
+        }
+      });
+    });
+
+    // 👉 Transición solo cuando aparece el último mensaje
+    const lastMessage = messagesEls[messagesEls.length - 1];
+      ScrollTrigger.create({
+        trigger: lastMessage,
+        containerAnimation: tl,
+        start: "left center", // donde empieza a verse el mensaje
+        end: "right right",   // hasta que el mensaje esté completamente a la derecha
+        onLeave: () => {
+          gsap.to(".transition-panel", {
+            opacity: 1,
+            duration: 0.5,
+            onComplete: () => {
+              window.scrollTo(0, 0);
+              window.history.replaceState(null, "", "/");
+              gsap.to(".transition-panel", { opacity: 0, duration: 0.3 });
+            }
+          });
+        }
+      });
   }, []);
 
   return (
-    <section className="loop-section">
-      <div className="white-dot" ref={dotRef}>
-        <div className="circle-bg"></div>
-        <div className="words-container">
-          {messages.map((msg, i) => (
-            <span key={i} className="word">{msg}</span>
-          ))}
-        </div>
+    <section className="loop-section" ref={sectionRef}>
+      <div className="messages-wrapper" ref={wrapperRef}>
+        {messages.map((msg, i) => (
+          <div key={i} className="message">
+            {[...msg].map((char, j) => (
+              <span key={j} className="message-char">
+                {char}
+              </span>
+            ))}
+          </div>
+        ))}
       </div>
       <div className="transition-panel"></div>
     </section>
@@ -100,6 +130,5 @@ const LoopSection: React.FC = () => {
 };
 
 export default LoopSection;
-
 
 

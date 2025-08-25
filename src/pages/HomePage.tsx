@@ -116,8 +116,8 @@ const HomePage: React.FC = () => {
       <Skills />
       <Contact />
       <About />
-      <Footer />
       <LoopSection />
+      <Footer />
     </>
   );
 };

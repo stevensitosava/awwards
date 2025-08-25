@@ -1,8 +1,10 @@
 /* src/styles/index.css */
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;900&display=swap');
+
+/* Fuente principal: Poppins para todo el contenido + soporte emojis */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --font-primary: 'Archivo', sans-serif;
+  --font-primary: 'Poppins', sans-serif;
   --color-background: #0a0a0a;
   --color-text: #e7e7e7;
 }
@@ -29,6 +31,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Soporte emojis para títulos y LoopSection */
+.loop-section,
+.messages-wrapper,
+.message,
+.letter,
+.hero-title,
+.hero-subtitle {
+  font-family: 'Poppins', 'Segoe UI Emoji', 'Noto Color Emoji', 'Apple Color Emoji', sans-serif;
+}
+
 #tsparticles {
   position: fixed;
   top: 0;
@@ -37,4 +49,6 @@ body {
   height: 100%;
   z-index: 1;
 }
+
+
 
