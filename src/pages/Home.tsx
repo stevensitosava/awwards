@@ -9,7 +9,7 @@ const Home: React.FC = () => {
   return (
     // Usaremos un div contenedor para apilar nuestras secciones
     <div className="home-container">
-      <Hero />
+      <Hero play={true} />
       <ProjectList />
     </div>
   );

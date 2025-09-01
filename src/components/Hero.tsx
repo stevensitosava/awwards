@@ -1,5 +1,5 @@
 // src/components/Hero.tsx
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import './Hero.css';
