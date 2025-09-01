@@ -9,7 +9,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  overflow: hidden; /* Importante para que las palabras no se salgan al animarse */
+  overflow: hidden;
 }
 
 .section-title-skills {
@@ -40,4 +40,10 @@
 .skill-letter {
   display: inline-block;
   color: white
+}
+
+@media (max-width: 768px) {
+  .section-title-skills {
+    font-size: clamp(3rem, 6vw, 4rem);
+  }
 }

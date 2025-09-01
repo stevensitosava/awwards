@@ -11,19 +11,17 @@ import { loadSlim } from "@tsparticles/slim";
 
 import Hero from '../components/Hero';
 import ProjectList from '../components/ProjectList';
-
 import Footer from '../components/Footer';
-
 import Skills from '../components/Skills'; 
-
 import About from '../components/About';
-
 import Contact from '../components/Contact';
-
 import LoopSection from '../components/LoopSection.tsx';
 
+interface HomePageProps {
+  playHero: boolean; // 🔥 recibimos la prop desde App.tsx
+}
 
-const HomePage: React.FC = () => {
+const HomePage: React.FC<HomePageProps> = ({ playHero }) => {
   const location = useLocation();
   const [init, setInit] = useState(false);
 
@@ -37,7 +35,7 @@ const HomePage: React.FC = () => {
 
   const particlesOptions: ISourceOptions = useMemo(() => ({
     background: {
-      color: { value: 'transparent' }, // 👈 importante: transparente
+      color: { value: 'transparent' },
     },
     fpsLimit: 120,
     interactivity: {
@@ -67,8 +65,7 @@ const HomePage: React.FC = () => {
       },
       number: {
         density: { enable: true },
-        // --- AQUÍ ESTÁ EL CAMBIO ---
-        value: 150, // Aumentado de 50 a 150 para más partículas
+        value: 150,
       },
       opacity: { value: 0.2 },
       shape: { type: 'circle' },
@@ -107,11 +104,11 @@ const HomePage: React.FC = () => {
 
   return (
     <>
-      <Particles
-        id="tsparticles"
-        options={particlesOptions}
-      />
-      <Hero />
+      <Particles id="tsparticles" options={particlesOptions} />
+
+      {/* 🔥 Hero recibe la prop para animarse solo después del loader */}
+      <Hero play={playHero} /> 
+
       <ProjectList />
       <Skills />
       <Contact />
@@ -123,4 +120,5 @@ const HomePage: React.FC = () => {
 };
 
 export default HomePage;
+
 

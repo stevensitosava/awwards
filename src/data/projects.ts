@@ -20,34 +20,39 @@ export const projectsData = [
     imageUrl: '/yoom.png',
     demoUrl: 'https://video-conferencing-app-opal.vercel.app/sign-in?redirect_url=https%3A%2F%2Fvideo-conferencing-app-opal.vercel.app%2F'
   },
-  { 
-    id: 3, 
-    title: 'Proyecto Gamma', 
-    category: 'Galería Virtual',
-    description: 'Desarrollo de una aplicación web interactiva para un museo de arte, utilizando Three.js para una galería virtual en 3D.',
-    tech: ['Three.js', 'React', 'Blender', 'GSAP'],
-    imageUrl: 'https://images.unsplash.com/photo-1522199755839-a2bacb67c546?w=800&q=80',
-    demoUrl: 'https://video-conferencing-app-opal.vercel.app/sign-in?redirect_url=https%3A%2F%2Fvideo-conferencing-app-opal.vercel.app%2F'
-
+  {
+  "id": 3,
+  "title": "AI Assistant for Football Betting",
+  "category": "Data Analysis and Automation",
+  "description": "A smart system that analyses matches in the 5 major European leagues using statistical models trained on thousands of historical results. It predicts outcomes and goal markets, identifies value bets, suggests stake sizes with the Kelly Criterion, and tracks performance with financial and accuracy backtests. The process is fully automated with n8n, which runs the analysis, summarises results with AI, and sends updates to Telegram. 🔒 Only I have access to the dashboard. 📲 Join the Telegram group to get predictions every Friday and Monday. ⚠️ Disclaimer: betting is your own responsibility. 🤝 If you'd like to see the dashboard or help expand this project, feel free to contact me.",
+  "tech": [
+    "Python",
+    "Pandas",
+    "SciPy",
+    "n8n",
+    "Docker"
+  ],
+  "imageUrl": "/ai-betting.png",
+  "demoUrl": "https://t.me/miasistentedeapuestas"
   },
   { 
     id: 4, 
-    title: 'Proyecto Delta', 
-    category: 'App Móvil',
-    description: 'Diseño y desarrollo de una app de meditación y bienestar.',
-    tech: ['React Native', 'Firebase', 'Lottie'],
-    imageUrl: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=800&q=80',
-    demoUrl: 'https://video-conferencing-app-opal.vercel.app/sign-in?redirect_url=https%3A%2F%2Fvideo-conferencing-app-opal.vercel.app%2F'
+    title: 'Web Scrapping', 
+    category: 'Product Information',
+    description: 'This project is designed to perform web scraping of products on the Amazon website using Python. It utilizes libraries like BeautifulSoup and Requests to extract valuable product information such as title, price, rating, review count, and availability.',
+    tech: ['Python', 'Panda', 'Numpy'],
+    imageUrl: '/webscraping.webp',
+    demoUrl: 'https://github.com/Stevensavarin/Web-scraping-python-Amazon-'
 
   },
   { 
     id: 5, 
-    title: 'Proyecto Epsilon', 
-    category: 'Visualización de Datos',
-    description: 'Un dashboard interactivo para analizar tendencias de mercado.',
-    tech: ['D3.js', 'React', 'Node.js'],
-    imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80',
-    demoUrl: 'https://video-conferencing-app-opal.vercel.app/sign-in?redirect_url=https%3A%2F%2Fvideo-conferencing-app-opal.vercel.app%2F'
+    title: 'Figma', 
+    category: 'UX/UI Design',
+    description: 'UI/UX concept and prototype for a social VR platform. The main challenge was to design a navigation system and spatial menus that were intuitive and accessible without breaking user immersion. The whole flow was designed and visualised in Figma.',
+    tech: ['Figma', 'UX/UI', 'Design'],
+    imageUrl: '/figma.webp',
+    demoUrl: 'https://www.figma.com/proto/4B3y5JNgSMZkadFoIB1uTp/Scrolling?node-id=5-1438&node-type=frame&t=p2CetI1zHpKlsGtG-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1'
 
   }
 ];
